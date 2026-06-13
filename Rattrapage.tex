@@ -1,0 +1,455 @@
+% Differential Geometry Final Exam (LaTeX version)
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[svgnames]{xcolor}
+\usepackage{framed}
+\usepackage{tocloft}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage[T1]{fontenc}  % Proper encoding for French
+\usepackage[utf8]{inputenc}  % UTF-8 input encoding
+\usepackage[english,main=french]{babel}
+
+\usepackage{graphicx}
+\usepackage{qrcode} % <-- Add this line
+
+\usepackage{tabularx}
+
+\usepackage{caption, subcaption}
+\usepackage{multicol}
+%\usepackage{arabtex}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Page geometry
+\usepackage[margin=2.0cm]{geometry}
+
+% Lists formatting
+\usepackage{enumitem}
+
+% Reliable font package
+\usepackage{lmodern}
+
+% Hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	urlcolor=blue
+}
+
+% Document formatting
+\setcounter{MaxMatrixCols}{10}
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+
+% Custom length definitions
+\newlength{\outerbordwidth}
+\setlength{\outerbordwidth}{3pt}
+
+% Color definitions
+\definecolor{shadecolor}{gray}{0.75}
+\definecolor{shadecolorB}{gray}{0.93}
+
+% Custom commands
+\newcommand{\resitem}[1]{\item #1 \vspace{-2pt}}
+\newcommand{\resheading}[1]{%
+	\vspace{8pt}
+	\noindent
+	\textbf{\large #1}%
+	\vspace{-5pt}%
+}
+\newcommand{\ressubheading}[4]{%
+	\begin{tabular*}{6.5in}{l@{\extracolsep{\fill}}r}
+		\textbf{#1} & #2 \\
+		\textit{#3} & \textit{#4} \\
+	\end{tabular*}\vspace{-6pt}%
+}
+
+
+% ----------------------------------------------------
+% Theorem Environments
+% ----------------------------------------------------
+%\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}%[section]
+\newtheorem{lemma}{Lemme}%[section]
+
+%\theoremstyle{definition}
+\newtheorem{example}{Exemple}%[section]
+\newtheorem{exercise}{Exercice}%[section]
+\newtheorem{solution}{Solution}%[section]
+
+%\theoremstyle{remark}
+\newtheorem{remark}{Remarque}%[section]
+
+
+%% Theorems
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{exercice}[theorem]{Exercice}
+%\allowdisplaybreaks
+
+\newcommand{\IR}{\mathbb{R}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Mn}{M_n(\IR)}
+\newcommand{\Id}{I_n}
+
+
+
+\begin{document}
+
+	% University on the left, QR on the right
+	\noindent
+	\begin{minipage}[t]{0.7\textwidth}
+		\raggedright
+		\textbf{Université Larbi Ben M'hidi} \\[1pt]
+		\textbf{Dept. SM} \\[1pt]
+		Physique - L2 \\[1pt]
+		Séries et Eqns Diff.
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.3\textwidth}
+		\raggedleft
+		\begingroup
+		\hypersetup{hidelinks} % disables link colors locally
+		\color{cyan}
+	%	\qrcode[height=1.5cm]{http://tele-ens.univ-oeb.dz/moodle/course/view.php?id=3059}
+	    \qrcode[height=1.5cm]{https://github.com/hambroukrichard/math3_sm_25}
+	    
+		\endgroup
+	\end{minipage}
+	
+	
+	%\vspace{0.5cm}
+	
+	
+	% Title section
+	\begin{center}
+		%\vspace{0.2cm}
+		{\large \textbf{\underline{Rattrapage}}} \\
+		%\vspace{0.3cm}
+		{\small \textbf{\today}} \hfill {\small \textbf{Durée: 1h30}} \\
+		%\vspace{0.5cm}
+		{\small Tous les documents, autres que ceux fournis dans le sujet, sont interdits.}%
+		\footnote{Barème: 6-6-8 pts.}
+	\end{center}
+	
+	
+	% ----------------------------------------------------
+	% Begin Content
+	% ----------------------------------------------------
+
+\begin{exercise}
+	Determine whether the following improper integrals are convergent:
+	\begin{enumerate}[label=(\arabic*), leftmargin=*, itemsep=1ex]
+		\item \(\displaystyle \int_{0}^{3} \frac{1}{t-2}\, dt\)
+		\item \(\displaystyle \int_{0}^{+\infty} \sin^2\!\left(\frac{1}{t}\right)\, dt\)
+	\end{enumerate}
+\end{exercise}
+
+
+
+
+%\begin{solution} $\, $
+%	\noindent
+%	\subsubsection*{\textcolor{blue}{(1) Analyze \(\displaystyle \int_{0}^{3} \frac{1}{t-2}\, dt\)}}
+%	
+%	\noindent
+%	The integrand \(\frac{1}{t-2}\) has a vertical asymptote at \(t=2\), which lies within the interval of integration. We must split the integral at this singularity:
+%	\[
+%	\int_{0}^{3} \frac{1}{t-2}\, dt
+%	= \lim_{a \to 2^-} \int_{0}^{a} \frac{1}{t-2}\, dt
+%	+ \lim_{b \to 2^+} \int_{b}^{3} \frac{1}{t-2}\, dt.
+%	\]
+%	Evaluating each part:
+%	\[
+%	\lim_{a \to 2^-} \int_{0}^{a} \frac{1}{t-2}\, dt
+%	= \lim_{a \to 2^-} \left[ \ln|t-2| \right]_{0}^{a}
+%	= \lim_{a \to 2^-} \left( \ln|a-2| - \ln 2 \right) = -\infty,
+%	\]
+%	
+%	\[
+%	\lim_{b \to 2^+} \int_{b}^{3} \frac{1}{t-2}\, dt
+%	= \lim_{b \to 2^+} \left[ \ln|t-2| \right]_{b}^{3}
+%	= \lim_{b \to 2^+} \left( \ln 1 - \ln|b-2| \right) = +\infty.
+%	\]
+%	Because one of the limits diverges, the improper integral \textbf{diverges}.
+%	
+%	\bigskip
+%	\noindent
+%	\subsubsection*{\textcolor{blue}{(2) Analyze \(\displaystyle \int_{0}^{+\infty} \sin^2\!\left(\frac{1}{t}\right)\, dt\)}}
+%	
+%	\noindent
+%	Consider the integral 
+%	\[
+%	\int_{0}^{+\infty} \sin^{2}\!\left(\frac{1}{t}\right)\, dt.
+%	\]
+%	
+%	\noindent
+%	We analyze the behavior at the critical points \(t = 0^{+}\) and \(t \to +\infty\).
+%	
+%	\begin{itemize}
+%		\item \textbf{\textcolor{red}{As \(t \to +\infty\):}} Since \(\frac{1}{t} \to 0\), we use the approximation 
+%		\(\sin x \sim x\) as \(x \to 0\). Thus,
+%		\[
+%		\sin^{2}\!\left(\frac{1}{t}\right) \sim \left(\frac{1}{t}\right)^{2} = \frac{1}{t^{2}}.
+%		\]
+%		Since \(\displaystyle \int_{1}^{\infty} \frac{1}{t^{2}}\, dt\) converges and 
+%		\(0 \leq \sin^{2}\!\left(\frac{1}{t}\right) \leq \frac{1}{t^{2}}\) for sufficiently large \(t\), 
+%		the integral converges at infinity by comparison.
+%		
+%		\item \textbf{\textcolor{red}{As \(t \to 0^{+}\):}} The function \(\sin^{2}\!\left(\frac{1}{t}\right)\) oscillates 
+%		between \(0\) and \(1\), but remains bounded:
+%		\[
+%		0 \leq \sin^{2}\!\left(\frac{1}{t}\right) \leq 1.
+%		\]
+%		Therefore,
+%		\[
+%		0 \leq \int_{0}^{1} \sin^{2}\!\left(\frac{1}{t}\right)\, dt 
+%		\leq \int_{0}^{1} 1\, dt = 1 < \infty.
+%		\]
+%		Thus, the integral converges near zero by comparison with the constant function \(1\).
+%		
+%		\noindent
+%		Since the integral converges both near zero and at infinity, we conclude that the improper integral 
+%		\textbf{converges}.
+%	\end{itemize}
+%\end{solution} 
+%
+
+\begin{exercise}.
+	
+	Consider the first-order quasilinear partial differential equation
+	\[
+	(y^2 - u^2)\,u_x \;+\; (u^2 - x^2)\,u_y \;=\; x^2 - y^2 .
+	\]
+	
+	\begin{enumerate}
+		\item Solve the PDE using the method of characteristics.
+		\item Determine the integral surface of the PDE that contains the line
+		\[
+		(P): \quad
+		\begin{cases}
+			z = 0, \\[4pt]
+			y = 2x.
+		\end{cases}
+		\]
+	\end{enumerate}
+\end{exercise}
+
+%\begin{solution}
+%	\textbf{Method of characteristics.}  
+%	The PDE
+%	\[
+%	(y^2 - u^2)\,u_x + (u^2 - x^2)\,u_y = x^2 - y^2
+%	\]
+%	admits the characteristic system
+%	\[
+%	\frac{dx}{ds} = y^2 - u^2, \qquad
+%	\frac{dy}{ds} = u^2 - x^2, \qquad
+%	\frac{du}{ds} = x^2 - y^2 .
+%	\]
+%	Equivalently,
+%	\[
+%	\frac{dx}{y^2 - u^2}
+%	\;=\;
+%	\frac{dy}{u^2 - x^2}
+%	\;=\;
+%	\frac{du}{x^2 - y^2}.
+%	\]
+%	
+%	\medskip
+%	\noindent\textbf{First integrals (direct computation).}  
+%	Along characteristics,
+%	\[
+%	\frac{d}{ds}(x+y+u)
+%	= (y^2-u^2) + (u^2-x^2) + (x^2-y^2) = 0,
+%	\]
+%	hence
+%	\[
+%	U(x,y,u) = x + y + u
+%	\]
+%	is constant.  
+%	Similarly,
+%	\[
+%	\frac{d}{ds}(x^3+y^3+u^3)
+%	= 3x^2(y^2-u^2) + 3y^2(u^2-x^2) + 3u^2(x^2-y^2) = 0,
+%	\]
+%	so
+%	\[
+%	V(x,y,u) = x^3 + y^3 + u^3
+%	\]
+%	is also constant.
+%	
+%	\medskip
+%	\noindent\textbf{Alternative derivation (formal manipulation).}  
+%	Starting from
+%	\[
+%	\frac{dx}{y^2 - u^2} = \frac{dy}{u^2 - x^2} = \frac{du}{x^2 - y^2},
+%	\]
+%	summing numerators and denominators gives
+%	\[
+%	\frac{dx+dy+du}{(y^2-u^2)+(u^2-x^2)+(x^2-y^2)} = \frac{dx+dy+du}{0},
+%	\]
+%	which again yields the first integral
+%	\[
+%	U(x,y,u) = x+y+u.
+%	\]
+%	Multiplying each fraction by $x^2$, $y^2$, and $u^2$ respectively, then summing, gives
+%	\[
+%	\frac{x^2 dx + y^2 dy + u^2 du}{0},
+%	\]
+%	leading to the second integral
+%	\[
+%	V(x,y,u) = x^3+y^3+u^3.
+%	\]
+%	
+%	\medskip
+%	\noindent\textbf{Independence of the integrals.}  
+%	The gradients
+%	\[
+%	\nabla U = (1,1,1), \qquad \nabla V = (3x^2,3y^2,3u^2)
+%	\]
+%	are linearly independent except on special loci. More formally, the Jacobian
+%	\[
+%	J =
+%	\begin{pmatrix}
+%			1 & 1 & 1 \\
+%			3x^2 & 3y^2 & 3u^2
+%		\end{pmatrix}
+%	\]
+%	has rank $2$ for generic $(x,y,u)$. Thus $U$ and $V$ are functionally independent.
+%	
+%	\medskip
+%	\noindent\textbf{General solution.}  
+%	The invariants $U,V$ remain constant along characteristics, so the general solution is given implicitly by
+%	\[
+%	F\!\big(U,V\big) = F\!\big(x+y+u,\; x^3+y^3+u^3\big) = 0,
+%	\]
+%	where $F$ is an arbitrary smooth function.
+%	
+%	\medskip
+%	\noindent\textbf{Integral surface through the line $(P): z=0,\; y=2x$.}  
+%	On $(P)$ we have $u=0$, $y=2x$. Then
+%	\[
+%	U|_{(P)} = x+2x+0 = 3x = C_1, \qquad
+%	V|_{(P)} = x^3+(2x)^3+0 = 9x^3 = C_2.
+%	\]
+%	Eliminating $x = C_1/3$ gives
+%	\[
+%	C_2 = \tfrac{1}{3} C_1^3.
+%	\]
+%	Hence the required integral surface is characterized by
+%	\[
+%	V - \tfrac{1}{3} U^3 = 0,
+%	\quad\text{i.e.}\quad
+%	x^3 + y^3 + u^3 - \tfrac{1}{3}(x+y+u)^3 = 0.
+%	\]
+%\end{solution}
+%
+
+	
+	
+	
+	
+	
+\begin{exercise}.
+	
+	\begin{enumerate}
+		\item Plot the $2$-periodic extension of the function 
+		\[
+		f(x) = |x|, \quad x \in (-1,1).
+		\]
+		\item Determine the Fourier series of the $2$-periodic extension of $f(x)=|x|$.
+		\item Using the convergence of the Fourier series at $x=0$, deduce the value of 
+		\[
+		\sum_{n=1}^{\infty} \frac{1}{(2n-1)^2}.
+		\]
+	\end{enumerate}
+\end{exercise}
+
+
+	
+%\begin{solution}
+%We consider the $2\pi$-periodic extension of $f(x)=x^2$ on $(0,2\pi)$.
+%
+%\[
+%f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \big( a_n \cos(nx) + b_n \sin(nx) \big).
+%\]
+%
+%\textbf{Constant term:}
+%\[
+%a_0 = \frac{1}{\pi}\int_{0}^{2\pi} x^2 \, dx 
+%= \frac{1}{\pi}\left[\frac{x^3}{3}\right]_{0}^{2\pi}
+%= \frac{8\pi^2}{3},
+%\quad \frac{a_0}{2} = \frac{4\pi^2}{3}.
+%\]
+%
+%\textbf{Cosine coefficients:}
+%\[
+%a_n = \frac{1}{\pi}\int_{0}^{2\pi} x^2 \cos(nx)\,dx.
+%\]
+%
+%Using integration by parts twice in one line:
+%\[
+%\int_{0}^{2\pi} x^2 \cos(nx)\,dx
+%= \left[ \frac{x^2 \sin(nx)}{n} + \frac{2x \cos(nx)}{n^2} - \frac{2\sin(nx)}{n^3} \right]_{0}^{2\pi}.
+%\]
+%
+%Since $\sin(0)=\sin(2\pi n)=0$, $\cos(2\pi n)=1$, we obtain
+%\[
+%\int_{0}^{2\pi} x^2 \cos(nx)\,dx = \frac{4\pi}{n^2},
+%\quad a_n = \frac{4}{n^2}.
+%\]
+%
+%\textbf{Sine coefficients:}
+%\[
+%b_n = \frac{1}{\pi}\int_{0}^{2\pi} x^2 \sin(nx)\,dx.
+%\]
+%
+%Integration by parts twice:
+%\[
+%\int_{0}^{2\pi} x^2 \sin(nx)\,dx
+%= \left[ -\frac{x^2 \cos(nx)}{n} + \frac{2x \sin(nx)}{n^2} + \frac{2\cos(nx)}{n^3} \right]_{0}^{2\pi}.
+%\]
+%
+%Boundary terms simplify to
+%\[
+%\int_{0}^{2\pi} x^2 \sin(nx)\,dx = -\frac{4\pi^2}{n},
+%\quad b_n = -\frac{4\pi}{n}.
+%\]
+%
+%\textbf{Final Fourier series:}
+%\[
+%x^2 \sim \frac{4\pi^2}{3} + \sum_{n=1}^{\infty} \left( \frac{4}{n^2}\cos(nx) - \frac{4\pi}{n}\sin(nx) \right).
+%\]
+%
+%\textbf{Convergence at the endpoints and the Basel sum:}
+%The $2\pi$-periodic extension has a jump at $x=0$ (from $0$ to $4\pi^2$), so by Dirichlet convergence the series equals the midpoint
+%\[
+%\frac{f(0^+)+f(0^-)}{2} = \frac{0+4\pi^2}{2} = 2\pi^2.
+%\]
+%Setting $x=0$ in the series gives
+%\[
+%2\pi^2 = \frac{4\pi^2}{3} + \sum_{n=1}^{\infty}\frac{4}{n^2}
+%\quad\Longrightarrow\quad
+%\sum_{n=1}^{\infty}\frac{4}{n^2} = 2\pi^2 - \frac{4\pi^2}{3} = \frac{2\pi^2}{3}.
+%\]
+%Therefore,
+%\[
+%\boxed{\ \sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}\ }.
+%\]
+%\end{solution}
+
+	
+	
+	\bigskip
+	
+	
+	\bigskip
+	\bigskip
+	
+\end{document}
